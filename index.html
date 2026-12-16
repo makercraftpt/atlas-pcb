@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas PCB | MakerCraft</title>
+<meta name="description" content="Explora componentes, circuitos e avarias de placas eletrónicas. Fichas e desafios práticos do Atlas PCB.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#12233a;background:#f8faf9;font:17px/1.53 system-ui,Arial,sans-serif}
+header{background:white;border-bottom:1px solid #d5e8dc}main,nav,footer{max-width:1080px;margin:auto;padding:0 24px}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{min-height:78px}a{color:#08733e;text-underline-offset:4px}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:none;background:none;padding:10px 0;font-weight:650}button:hover,a:hover{color:#099446}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #d68d00;outline-offset:3px}
+.brand{font:bold 23px monospace;text-decoration:none;letter-spacing:-1px;display:flex;align-items:center;gap:10px}.brand svg{width:30px}
+#tabs{display:flex;gap:22px;flex-wrap:wrap}#tabs button{border-bottom:3px solid transparent}#tabs .on{color:#06793d;border-color:#0a994c}
+.hero{background:radial-gradient(ellipse at 50% 20%,#daf8e8,transparent 71%);padding:45px 0 32px;text-align:center}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(48px,8vw,82px);letter-spacing:-.06em;line-height:1.13}h1 span{color:#0a974b;font-family:monospace;letter-spacing:-.07em}
+.hero p{color:#40546a;font-size:19px}small,.tag{font:bold 14px/1.55 monospace;letter-spacing:.025em;color:#08733e}.tag{display:block;text-transform:uppercase;margin-bottom:8px}
+.search{display:flex;max-width:710px;margin:24px auto 10px;border:1px solid #a2bdae;background:#fff;border-radius:10px;padding:5px 15px;align-items:center;box-shadow:0 4px 0 #d9eae1}
+.search input{border:0;min-width:0;flex:1;padding:12px;background:none}.search svg{width:22px}.ideas button{font-size:15px;margin:0 10px;color:#096236;text-decoration:underline;text-underline-offset:4px}
+#results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:16px}
+article,dialog,.quiz{background:white;border:1px solid #d4dfdc;border-radius:15px;overflow:hidden}
+.art{background-size:18px 18px;background-image:radial-gradient(#79998c33 1px,transparent 1px);background-color:#eaf6ef;padding:6px}.d{background-color:#edf2fc}
+.art svg{display:block;width:100%;height:183px}.inside,.quiz{padding:24px}article{display:flex;flex-direction:column}.inside{display:flex;flex:1;flex-direction:column;align-items:flex-start}
+h2{font-size:26px;letter-spacing:-.035em;line-height:1.24}h3{font-size:19px}article p{color:#3e5164}
+.go{background:#087e41;color:white;border-radius:6px;padding:11px 18px;margin-top:auto;box-shadow:0 3px #08522f}.go:hover{background:#095a35;color:white}
+footer{border-top:1px solid #ceded5;margin-top:48px;padding-block:22px;font-size:14px;color:#506376}
+dialog{padding:0;width:min(760px,95vw);max-height:90dvh;color:inherit;overflow:auto}dialog::backdrop{background:#081a28ad}.closebar{position:sticky;top:0;padding:4px 20px;background:white;border-bottom:1px solid #d4dfdc;z-index:1}.closebar button{font-size:17px}
+#info{padding:24px}#info h3{margin-top:24px;color:#076438}#info p{max-width:65ch}dl{margin:0}dl div{display:grid;grid-template-columns:36% 1fr;padding:10px 0;gap:10px;border-bottom:1px solid #e1ebe4}dd{margin:0}dt{font-weight:bold}details{margin-top:15px;background:#eff8f2;padding:14px}summary{cursor:pointer;font-weight:bold}details p{margin:12px 0 0}
+input[type=range]{accent-color:#07813f;width:100%}output{font:bold 19px monospace;color:#08613b}#filter{padding:8px;border:1px solid #acbfb6;background:white;border-radius:6px}.quiz{grid-column:1/-1}.quiz button{margin:8px 14px 8px 0}#title{margin:0} [hidden]{display:none!important}
+@media(max-width:720px){body{font-size:16px}nav{padding-top:16px;justify-content:center;gap:4px}#tabs{gap:15px;font-size:14px;justify-content:center}#results{grid-template-columns:1fr}main{padding:0 14px}.hero{padding:25px 0 20px}.hero p{font-size:16px}.ideas button{margin:0 5px;padding:5px 0}h2{font-size:22px}.inside,#info,.quiz{padding:17px}dl div{display:block}.art svg{height:150px}.search{margin-top:15px}.search input{padding:10px 4px}.brand{font-size:20px}}
+</style></head>
+<body><header><nav><a class="brand" href="https://makercraft.pt"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="currentColor" d="M2 3h7v4h4v4h6V7h4V3h7v26h-7V16h-4v4h-6v-4H9v13H2Z"/></svg>MakerCraft</a><div id="tabs"></div></nav></header>
+<main><div class="hero"><h1>Atlas <span>PCB</span></h1><p id="subtitle">Que problema queres resolver na placa?</p>
+<div id="find"><div class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#087e41" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="q" type="search" placeholder="Pesquisa por peça, função ou sintoma" aria-label="Pesquisar no Atlas"></div><div class="ideas"><button>Medir corrente</button><button>Retificar</button><button>Ripple</button><button>10 mΩ</button></div></div></div>
+<div class="row"><h2 id="title" aria-live="polite"></h2><select id="filter" aria-label="Filtrar por família"><option value="">Todas as famílias</option></select></div>
+<div id="results"></div>
+<dialog id="dialog" aria-labelledby="dt"><div class="row closebar"><small>ATLAS PCB</small><button onclick="closeCard()">Fechar ×</button></div><div id="info"></div></dialog></main>
+<footer><span>MakerCraft / UC00654</span><span>Desenhos esquemáticos sem escala. Consulta sempre a ficha do fabricante.</span></footer>
+<script id="catalogo" type="application/json">
+[
+{"id":"wsl2512","ref":"WSL2512R0100FEA","marca":"Vishay Dale","nome":"Shunt metálico","familia":"Resistências fixas","tipo":"r","origem":"Pesquisa da turma","uso":"Medir a corrente de um motor a partir de uma pequena queda de tensão.","tags":"BMS bateria medir corrente controlo de motores ADC sobrecorrente sensor proteção falsa DC DC 0,01 ohm 10 mohm","spec":[["Resistência","10 mΩ (0,010 Ω)"],["Tolerância","±1 %"],["Potência nominal","1 W a 70 °C nas condições de montagem do fabricante"],["Encapsulamento","2512 (6332 métrico), SMD, dois terminais sem polaridade"]],"visual":"Componente retangular com contactos metálicos nas extremidades. Procura-o no percurso da corrente da carga. A forma, por si só, não identifica o valor.","circuito":"Medição de corrente","montagem":"O shunt fica em série com a carga. Um amplificador de medida lê a diferença de potencial entre as duas extremidades. A corrente obtém-se por I = U/R.","exemplo":"Se a queda de tensão for 50 mV, passam 5 A. A resistência dissipa 0,25 W. A pista e as soldaduras também podem introduzir quedas de tensão.","sintoma":"O controlador acusa sobrecorrente sem motivo aparente","causa":"Uma soldadura fissurada ou uma resistência de contacto adicional pode alterar a leitura se estiver dentro do percurso de medição. O próprio circuito de medida também pode falhar.","teste":"Com a placa sem alimentação e descarregada, inspeciona as juntas. Um multímetro comum a dois fios pode indicar quase zero num shunt bom. Para confirmar 10 mΩ, usa medição Kelvin a quatro fios, isolando caminhos paralelos quando necessário.","troca":"Mantém o valor óhmico, a tolerância e o formato. Confirma potência, dissipação na placa e capacidade de suportar impulsos. Uma ponte de fio elimina a queda de tensão necessária à medição.","pergunta":"Uma placa mede 30 mV numa resistência de 10 mΩ. Qual é a corrente?","opcoes":["0,3 A","3 A","30 A"],"certa":1,"porque":"I = 0,030 V / 0,010 Ω = 3 A.","pdf":"https://www.vishay.com/docs/30100/wsl.pdf","fonte":"Vishay, WSL, doc. 30100, pág. 1","extra":"https://www.digikey.com/en/products/detail/vishay-dale/WSL2512R0100FEA/712561"},
+{"id":"1n4007","ref":"1N4007","marca":"Vishay","nome":"Díodo retificador","familia":"Díodos","tipo":"d","origem":"Exemplo do formador","uso":"Retificar tensão alternada numa fonte de alimentação de baixa frequência.","tags":"ponte retificadora ondulação ripple AC DC transformar alternada contínua converter retificar corrente alimentação cátodo polaridade","spec":[["Tensão inversa","1000 V de pico repetitivo máximo (VRRM)"],["Corrente média","1 A máximo, terminais de 9,5 mm e ambiente a 75 °C"],["Queda direta","1,1 V máximo a 1 A e 25 °C"],["Encapsulamento","DO-41 (DO-204AL), axial THT, dois terminais polarizados"]],"visual":"A faixa no corpo assinala o cátodo (K). O outro terminal é o ânodo (A). Confirma a referência impressa, porque díodos diferentes podem ter o mesmo formato.","circuito":"Ponte retificadora","montagem":"Quatro díodos encaminham a corrente de modo a manter a mesma polaridade na carga nas duas alternâncias. Em cada alternância conduzem dois díodos.","exemplo":"Numa simulação com entrada sinusoidal de 50 Hz, a ponte de onda completa produz 100 impulsos por segundo. Um condensador à saída reduz a ondulação.","sintoma":"A ondulação da alimentação aumentou","causa":"Um díodo aberto pode interromper uma das alternâncias. Um condensador degradado também aumenta a ondulação. O sintoma exige mais do que uma hipótese.","teste":"Com a placa sem alimentação e descarregada, compara os dois sentidos no modo de teste de díodos. Espera-se condução direta e bloqueio inverso. Caminhos em paralelo confundem a leitura. O teste não verifica o limite de tensão inversa.","troca":"Confirma a tensão inversa, a corrente, a frequência, o encapsulamento e a orientação. Um 1N4001 com limite de 50 V não substitui o 1N4007 numa aplicação que exija 1000 V de tensão inversa repetitiva.","pergunta":"A faixa no corpo de um 1N4007 identifica que terminal?","opcoes":["Ânodo","Cátodo","Massa da placa"],"certa":1,"porque":"A faixa assinala o cátodo. A sua ligação depende do circuito.","pdf":"https://www.vishay.com/docs/88503/1n4001.pdf","fonte":"Vishay, 1N4001 a 1N4007, doc. 88503, págs. 1 e 2"}
+]
+</script>
+<script>
+const $=id=>document.getElementById(id),parts=JSON.parse($('catalogo').textContent),tabs=['Componentes','Circuitos','Avarias','Desafios'];
+let mode=0,round=0;
+function art(p){
+const d=p.tipo==='d';
+return '<div class="art '+p.tipo+'"><svg viewBox="0 0 400 180" role="img" aria-label="'+(d?'Díodo axial com faixa à direita, no cátodo':'Vista superior do shunt SMD com dois contactos metálicos')+'"><defs><linearGradient id="metal'+p.id+'" x2="0" y2="1"><stop stop-color="#8999a3"/><stop offset=".25" stop-color="#fcfeff"/><stop offset=".75" stop-color="#c1ccd1"/><stop offset="1" stop-color="#65727f"/></linearGradient><linearGradient id="body'+p.id+'" x2="0" y2="1"><stop stop-color="#131a27"/><stop offset=".26" stop-color="#434b58"/><stop offset="1" stop-color="#0b1017"/></linearGradient></defs><g font-family="monospace" font-size="16" fill="#24394d" text-anchor="middle">'+(d?
+'<path d="M22 84H378" stroke="#71839a" stroke-width="8"/><path d="M22 82H378" stroke="#fff" stroke-width="2"/><rect x="114" y="46" width="172" height="76" rx="8" fill="url(#body'+p.id+')"/><path d="M253 46h19v76h-19z" fill="url(#metal'+p.id+')"/><text x="185" y="90" fill="white" letter-spacing="2">1N4007</text><text x="65" y="66">A</text><text x="330" y="66">K</text><path d="M262 125v14h31" fill="none" stroke="#335169"/><text x="329" y="145">Cátodo</text>':
+'<rect x="89" y="32" width="222" height="111" rx="5" fill="url(#metal'+p.id+')"/><rect x="125" y="32" width="150" height="111" rx="2" fill="url(#body'+p.id+')"/><path stroke="#456" fill="none" d="M89 149v15m0-7h222m0-8v15M79 32H66m7 0v111m-7 0h13"/><text x="200" y="177">6,35 mm</text><text transform="translate(57 87) rotate(-90)">3,18 mm</text>')+'</g></svg></div>'}
+const norm=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ω/g,'ohm').replace(/(\d)\s+(m?ohm)/g,'$1$2')
+function render(){
+$('dialog').open&&$('dialog').close()
+$('tabs').innerHTML=tabs.map((t,i)=>'<button aria-pressed="'+(mode===i)+'" class="'+(mode===i?'on':'')+'" onclick="switchTo('+i+')">'+t+'</button>').join('')
+$('subtitle').textContent=['Que problema queres resolver na placa?','Como trabalham as peças em conjunto?','Que teste distingue duas causas possíveis?','Consegues justificar a tua escolha?'][mode]
+$('find').hidden=$('filter').hidden=mode===3
+if(mode===3){quiz();return}
+let words=norm($('q').value).split(/\s+/).filter(w=>!['a','o','de','uma','um','para'].includes(w))
+let found=parts.filter(p=>(!$('filter').value||$('filter').value===p.familia)&&words.every(w=>norm(JSON.stringify(p)).includes(w)))
+$('title').textContent=tabs[mode]+' ('+found.length+')'
+$('results').innerHTML=found.map(p=>'<article>'+art(p)+'<div class="inside"><small class="tag">'+p.familia+' / '+p.ref+'</small><h2>'+[p.nome,p.circuito,p.sintoma][mode]+'</h2><p>'+[p.uso,p.montagem,p.causa][mode]+'</p><button class="go" onclick="openCard(\''+p.id+'\')">'+['Ver ficha','Explorar circuito','Ver diagnóstico'][mode]+'</button></div></article>').join('')||'<p>Sem resultados. <button onclick="switchTo(mode)">Limpar filtros</button></p>'
+}
+function switchTo(i){mode=i;$('q').value='';$('filter').value='';round=0;render()}
+function openCard(id){
+const p=parts.find(x=>x.id===id)
+const specs='<h3>Características elétricas e montagem</h3><dl>'+p.spec.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('')+'</dl><h3>Como reconhecer</h3><p>'+p.visual+'</p>'
+const circuit='<h3>'+p.circuito+'</h3><p>'+p.montagem+'</p><p>'+p.exemplo+'</p>'+(id==='wsl2512'?'<label for="amps">Simular corrente no shunt de 10 mΩ</label><input id="amps" type="range" min="0" max="10" step=".5" value="5" oninput="calculate()"><output id="out" for="amps"></output><p>U = R × I e P = R × I². Modelo ideal, sem efeitos térmicos.</p>':'')
+const fault='<h3>'+p.sintoma+'</h3><p>'+p.causa+'</p><h3>Como testar</h3><p>'+p.teste+'</p><h3>Critérios de substituição</h3><p>'+p.troca+'</p>'
+$('info').innerHTML='<small class="tag">'+p.origem+'</small><h2 id="dt">'+p.nome+'</h2><p>'+p.marca+' / '+p.ref+'</p>'+art(p)+[specs+circuit+fault,circuit+specs+fault,fault+circuit+specs][mode]+'<details><summary>'+p.pergunta+'</summary><p>'+p.porque+'</p></details><h3>Fontes</h3><a target="_blank" rel="noopener" href="'+p.pdf+'">'+p.fonte+' ↗</a>'+(p.extra?'<p><a target="_blank" rel="noopener" href="'+p.extra+'">Referência comercial na DigiKey ↗</a></p>':'')
+$('dialog').showModal();$('dialog').scrollTop=0;if(id==='wsl2512')calculate()
+}
+function closeCard(){$('dialog').close()}
+function calculate(){let i=Number($('amps').value);$('out').textContent=[i+' A',i*10+' mV',(i*i*10)+' mW'].join(' / ').replace('.',',')}
+function quiz(){let p=parts[round];$('title').textContent='Pergunta '+(round+1)+' de '+parts.length;$('results').innerHTML='<div class="quiz"><h2>'+p.pergunta+'</h2>'+p.opcoes.map((v,i)=>'<button class="go" onclick="answer('+i+')">'+v+'</button>').join('')+'<p id="feedback" aria-live="polite"></p><button id="more" hidden onclick="round=(round+1)%parts.length;quiz()">'+(round+1===parts.length?'Voltar ao início':'Pergunta seguinte')+'</button></div>'}
+function answer(i){let p=parts[round];$('feedback').textContent=i===p.certa?'Correto. '+p.porque:'Tenta de novo. '+(round===0?'Converte os milivolts e os miliohms antes de dividir.':'Observa a faixa no desenho da ficha do díodo.');$('more').hidden=i!==p.certa}
+for(let f of new Set(parts.map(p=>p.familia)))$('filter').add(new Option(f,f))
+$('q').oninput=$('filter').onchange=render
+document.querySelectorAll('.ideas button').forEach(b=>b.onclick=()=>{$('filter').value='';$('q').value=b.textContent;render()})
+render()
+</script></body></html>
