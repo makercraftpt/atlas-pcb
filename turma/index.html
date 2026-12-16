@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atlas PCB · Catálogo da turma</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153342;background:#edf3f4;font:16px/1.5 system-ui,sans-serif}main,header>div{max-width:980px;margin:auto;padding:20px}header{color:white;background:#0d2f3d;background-image:radial-gradient(#ffffff16 1px,transparent 1px);background-size:16px}header>div{padding-block:26px}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(34px,6vw,48px);letter-spacing:-2px;line-height:1.2}h2{font-size:21px;line-height:1.25}small{font-size:12px;letter-spacing:1.5px;font-weight:750;color:#006c61}header small{color:#8fe8d4}header p{margin:0;color:#d4e5e9}button,a,select,textarea{font:inherit;border:1px solid #b5cbd0;border-radius:10px;padding:12px;background:white;color:inherit;width:100%;min-width:0}button,a,select,summary{cursor:pointer}button,a{font-weight:650}button:hover,a:hover{border-color:#00836f}button[aria-pressed=true]{background:#123d4c;color:white}nav,.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}.grid{grid-template-columns:35% 1fr;align-items:start;margin-top:16px}section,aside,details{min-width:0;background:white;padding:19px;border-radius:15px;box-shadow:0 2px 6px #16344409}select{font-weight:650;margin-top:5px}label,summary{font-weight:650}#mission{border-left:4px solid #ffbc50;padding-left:13px;margin:16px 0 2px}#items button{text-align:left;margin:4px 0;overflow-wrap:anywhere}progress{width:100%;accent-color:#008774}textarea{height:240px;font-size:16px;line-height:1.45;background:#f6fafb}a,.primary{display:block;color:white;text-decoration:none;text-align:center;background:#007263;border:0;margin:6px 0}a:hover,.primary:hover{background:#005e51}#hint{color:#00695c;font-weight:650}#delivery{background:#edf8f4;border-radius:12px;padding:14px;margin-top:12px}#delivery label{display:block;padding:9px 0}input{width:20px;height:20px;vertical-align:middle;accent-color:#006c61}#note,aside p,li{font-size:14px;color:#405d68}#deep{margin:10px 0;color:#006458;border-color:#72b9a9}#deep[aria-pressed=true]{background:#e2f5ee}li{margin:12px 0}ol{padding-left:23px}details{margin-top:12px}summary{color:#00695c}[hidden]{display:none!important}:focus-visible{outline:3px solid #e89c28} @media(max-width:680px){main,header>div{padding:14px}.grid{display:block}aside{margin-bottom:14px}section,aside{padding:14px}nav{gap:6px}nav button{padding:10px 3px;font-size:15px}#items button{padding:9px;min-height:44px}}
+</style></head>
+<body><header><div><small>UC00654   /   REPARAR PLACAS DE CIRCUITO IMPRESSO</small><h1>Atlas PCB</h1><p>15 famílias · 75 componentes · 30 circuitos</p></div></header>
+<main><nav><button id="comp">Componentes</button><button id="circ">Circuitos</button></nav>
+<section><label for="family">Família atribuída</label><select id="family"></select><p id="mission"></p></section>
+<div class="grid"><aside><h2 id="heading"></h2><div id="progress"><progress id="bar" max="5" value="0"></progress><p id="count"></p></div><div id="items"></div><p id="note"></p></aside>
+<section><small id="pos"></small><h2 id="name"></h2><p id="guide"></p>
+<button id="deep"></button>
+<label for="prompt">Pedido para a IA</label><textarea id="prompt" readonly></textarea><button class="primary" id="copy">Copiar pedido</button><div id="hint" role="status"></div>
+<p>Confirma os valores na ficha técnica do fabricante. Escreve por palavras tuas e indica o que ficou por confirmar.</p>
+<div id="delivery"><h2>Entrega no Google Forms</h2><p id="reminder"></p>
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSdRWoVJgq07WLqShFWUIoSHjjzat0_nTrTAoJjkwxu4Lu5QOA/viewform" target="_blank" rel="noopener noreferrer">Entregar componente ↗</a>
+<p>Preenche os campos no Forms e carrega em <b>Enviar</b>. Volta aqui quando vires a confirmação.</p>
+<label><input id="done" type="checkbox"> Já enviei esta resposta</label>
+<button id="next">Próximo componente</button></div>
+<p id="oral"></p></section></div>
+<details><summary>Catálogo completo por família</summary><ol id="all"></ol></details>
+<details><summary>Como usar no telemóvel</summary><p>Abre o ficheiro HTML num navegador com JavaScript. Mantém este separador aberto enquanto consultas a IA e o formulário. Se a cópia automática falhar, seleciona o texto e usa Copiar.</p><p>Usa sempre o mesmo código no Forms. O catálogo não envia dados, nem lê as respostas do Google. As marcas de entrega são manuais e ficam neste navegador, se permitido. Não uses o mesmo perfil de navegador para dois formandos da mesma família.</p></details>
+</main><script>
+const data=`Resistências fixas|SMD de película espessa|Axial de película metálica|Axial de carbono|Shunt metálico|Bobinada de potência|LED com resistência em série|Divisor de tensão|Que resistência escolherias para limitar a corrente de um LED e que dados faltam para a dimensionar?
+Condensadores cerâmicos e de filme|MLCC X7R|MLCC X5R|Cerâmico C0G|Filme de poliéster|Filme de polipropileno|Desacoplamento de um integrado|Filtro RC passa-baixo|Que condensador procurarias junto à alimentação de um microcontrolador?
+Condensadores polarizados|Alumínio radial|Alumínio SMD|Alumínio de polímero|Tântalo sólido|Supercondensador|Filtragem após retificação|Reserva de energia com supercondensador|Porque pode falhar uma substituição com a mesma capacidade?
+Díodos|1N4007|1N5819|1N4148|1N4733A|SMBJ12A|Ponte retificadora|Proteção contra polaridade invertida com díodo em série|Que díodo escolherias para reduzir a queda de tensão numa entrada de 5 V e 0,3 A?
+LED|SMD de indicação|THT de 5 mm|RGB de quatro terminais|LED branco de potência|Emissor infravermelho|Indicador de alimentação|Emissor de comando infravermelho|Porque pode um LED em bom estado ser invisível a olho nu?
+Proteções|Fusível SMD|Fusível de vidro|PPTC rearmável|Varístor MOV|Fusível térmico|Entrada DC com fusível e TVS|Proteção de uma porta USB com PPTC|Como distingues proteção contra excesso de corrente de proteção contra picos de tensão?
+Componentes eletromecânicos|Botão tátil|Relé de PCB|Interruptor deslizante|Microswitch|DIP switch|Botão com pull-up|Antirressalto com RC e entrada Schmitt|Que contactos de um botão de quatro pinos mudam de estado ao premir?
+Sensores resistivos e ajuste|NTC de medição|Potenciómetro rotativo|Trimmer multivolta|PTC de medição|LDR|Divisor com NTC|Detetor de luminosidade com LDR|Como distinguir um sensor de luz de um sensor de temperatura pela sua função?
+Transístores bipolares|BC547B|BC557B|2N3904|BD139|TIP122|Interruptor NPN|Comando de relé com díodo de roda livre|Que dados da bobina e da saída de controlo condicionam a escolha do transístor?
+MOSFET e IGBT|2N7002|AO3400A|AO3401A|IRLZ44N|IGBT de potência|Comando PWM por MOSFET|Ponte H para motor DC|Que dado confirma se o MOSFET conduz bem com comando de 3,3 V?
+Regulação e referências|L7805CV|AMS1117-3.3|LM317T|TL431A|L7905CV|Regulação linear de 5 V|Regulador ajustável com LM317|Porque pode aquecer um regulador que recebe 12 V e fornece 5 V?
+Conversão DC/DC|LM2596|MP1584|MT3608|MC34063A|XL6009|Conversor Buck|Conversor Boost|Como obter 5 V a partir de 12 V ou de uma célula de 3,7 V?
+Amplificadores e comparadores|LM358|LM324|LM393|LM339|TL072|Amplificador não inversor|Comparador com histerese|Qual destes componentes pode detetar se um sinal ultrapassa um limiar?
+Optoeletrónica|PC817|BPW34|Fototransístor NPN|Sensor de barreira ótica|MOC3063|Entrada digital optoisolada|Contagem de impulsos com barreira ótica|Como detetar a passagem de uma peça sem contacto mecânico?
+Microcontroladores|STM32F103C8T6|PIC16F877A|ESP32-C3|ATmega328P|PIC18F4550|Circuito mínimo de microcontrolador|Leitura de um potenciómetro por ADC|Porque pode uma placa continuar sem funcionar após instalar um microcontrolador novo?`.split('\n').map(s=>s.split('|'))
+
+const $=id=>document.getElementById(id), storageKey='atlasPCB-forms-2026-v1'
+let state={g:0,tab:0,groups:{}},saved=true
+try{let raw=localStorage.getItem(storageKey);if(raw)state=JSON.parse(raw)}catch{saved=false}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{saved=false}}
+const family=i=>String(i+1).padStart(2,'0')+' · '+data[i][0]
+data.forEach((a,i)=>{ $('family').add(new Option(family(i),i));let li=document.createElement('li');li.textContent=a[0]+' — '+a.slice(1,6).join(' · ')+'. Circuitos — '+a.slice(6,8).join(' / ')+'.';$('all').append(li)})
+function current(){return state.groups[state.g]??={selected:[0,0],deep:-1,done:[false,false,false,false,false]}}
+function promptFor(a,i,c,deep){
+let name=a[(c?6:1)+i]
+let base='Estou a estudar reparação de PCB. Responde em português de Portugal, com frases curtas e títulos iguais aos campos abaixo. Não inventes referências, valores, ligações, páginas, direitos de imagem ou medições. Escreve «por confirmar» se não tiveres provas.\n\n'
+if(c)return base+'Investiga o circuito «'+name+'» e relaciona-o com '+a[0]+'. Usa um exemplo de baixa tensão ou uma simulação documental.\n1. Função e problema resolvido.\n2. Esquema de referência com fonte e identificação dos componentes.\n3. Percurso do sinal ou da energia, da entrada à saída.\n4. Parâmetros e condições de funcionamento.\n5. Dois pontos de teste, referência de medição e resultados previstos.\n6. Duas causas para um sintoma e uma observação que as distinga.\n7. Um desafio para os colegas, com pista e solução separadas. Não proponhas intervenções em equipamentos ligados à rede.'
+return base+'Família atribuída — '+family(state.g)+'\nPosição no catálogo — '+(i+1)+'\nPeça a investigar — '+name+'\nMissão da família — '+a[8]+' Explica o papel ou a limitação desta peça na missão.\nSe a designação for genérica, escolhe um exemplo comercial comum. Mantém a referência indicada quando já é específica. Usa uma única versão e um único fabricante.\n\nComponente e referência exata — nome e código completo.\nFabricante — nome.\nEncapsulamento e montagem — formato, THT ou SMD, terminais e polaridade, se aplicável.\nQue problema resolve? — dá um exemplo numa placa real.\nCaracterísticas elétricas — três parâmetros relevantes com valor, unidade e condições. Separa valores típicos de limites absolutos.\nAvaria possível e sintoma — indica uma hipótese e o efeito no equipamento.\nDatasheet oficial — indica URL e página ou tabela para confirmar um parâmetro.\nImagens e fontes — indica fontes para fotografia, símbolo e aplicação em PCB. Se necessário, sugere termos de pesquisa. Identifica a licença quando documentada.'+(deep?'\n\nFicha aprofundada\nIdentificação visual — marcações e terminais.\nDiagnóstico — teste proposto com a placa desenergizada e descarregada e limitações do teste.\nSubstituição — justifica um requisito e uma alternativa a excluir.\nDesafio para o palheiro — uma pergunta sem revelar o nome da peça.\nSolução e pista — justifica a resposta e dá uma pista separada.':'')
+}
+function render(){
+let a=data[state.g],s=current(),c=state.tab,i=s.selected[c],deep=s.deep===i,n=s.done.filter(Boolean).length
+save();$('family').value=state.g
+for(let [j,id] of ['comp','circ'].entries())$(id).setAttribute('aria-pressed',String(c===j))
+$('mission').textContent=c?'Compara os dois circuitos. Onde procurarias indícios de que cada um está a funcionar?':a[8]
+$('heading').textContent=c?'Dois circuitos':'As tuas cinco peças'
+$('progress').hidden=$('delivery').hidden=$('deep').hidden=!!c
+$('bar').value=n;$('count').textContent=n+' de 5 marcadas como entregues'
+$('items').replaceChildren()
+a.slice(c?6:1,c?8:6).forEach((name,j)=>{let b=document.createElement('button');b.textContent=(j+1)+' · '+name+(!c&&s.deep===j?' ★':'')+(!c&&s.done[j]?' ✓':'');b.setAttribute('aria-pressed',String(i===j));b.onclick=()=>{s.selected[c]=j;render()};$('items').append(b)})
+$('note').textContent=c?'Consulta e investigação. O formulário atual destina-se apenas a componentes.':(s.deep<0?'Escolhe uma peça para apresentar antes de fazeres as entregas.':'★ Apresentação · '+a[s.deep+1])+ (saved?' As marcas são manuais e locais.':' O progresso dura apenas enquanto esta página estiver aberta.')
+$('pos').textContent=(c?'CIRCUITO ':'POSIÇÃO ')+(i+1)+' / '+(c?2:5)
+$('name').textContent=a[(c?6:1)+i]
+$('guide').textContent=c?'Usa o pedido para preparar o esquema e justificar uma medição.':'Envia uma resposta por componente. Aprofunda apenas a peça escolhida para a apresentação.'
+$('deep').textContent=deep?'★ Escolhida para apresentar':'☆ Escolher para apresentar'
+$('deep').setAttribute('aria-pressed',String(deep))
+$('deep').disabled=deep||s.done[i]||s.done[s.deep]===true
+$('prompt').value=promptFor(a,i,c,deep);$('hint').textContent=''
+$('reminder').textContent='Usa o teu código, a família '+family(state.g)+' e a posição '+(i+1)+'. Na pergunta sobre a apresentação, escolhe «'+(deep?'Sim, aprofundar':'Não, concluir esta entrega')+'».'
+$('done').checked=s.done[i];$('done').disabled=!s.done[i]&&n===4&&s.deep<0
+if($('done').disabled)$('reminder').textContent='Escolhe esta última peça para apresentar antes de enviar a resposta.'
+$('next').hidden=n===5
+$('oral').textContent=c?'Mostra o esquema e explica que resultado permitiria distinguir duas avarias.':(n===5?'Cinco respostas assinaladas. ':'')+'Na apresentação de 3 minutos, mostra a peça, explica a escolha e lança o desafio aos colegas.'
+}
+$('family').onchange=()=>{state.g=+$('family').value;render()}
+$('comp').onclick=()=>{state.tab=0;render()};$('circ').onclick=()=>{state.tab=1;render()}
+$('deep').onclick=()=>{let s=current();s.deep=s.selected[0];render()}
+$('done').onchange=()=>{let s=current();s.done[s.selected[0]]=$('done').checked;render()}
+$('next').onclick=()=>{let s=current();for(let j=1;j<=5;j++){let k=(s.selected[0]+j)%5;if(!s.done[k]){s.selected[0]=k;break}}render();$('heading').scrollIntoView()}
+$('copy').onclick=async()=>{let t=$('prompt'),ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch{t.focus();t.select();try{ok=document.execCommand('copy')}catch{}}$('hint').textContent=ok?'Pedido copiado. Cola-o na IA.':'Usa Copiar no texto selecionado.'}
+render()
+</script></body></html>
