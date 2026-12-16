@@ -35,6 +35,58 @@ input[type=range]{accent-color:#07813f;width:100%}output{font:bold 19px monospac
 <script id="catalogo" type="application/json">
 [
   {
+    "id": "ap2012",
+    "ref": "AP2012SURCK",
+    "marca": "Kingbright",
+    "nome": "LED SMD vermelho",
+    "tipo": "red",
+    "familia": "LED",
+    "origem": "Exemplo complementar / 05 LED / posição 1",
+    "uso": "Indicar o estado de uma saída digital através de luz vermelha visível. O LED é polarizado e precisa de limitação de corrente.",
+    "tags": "indicador de estado led smd sinalização 0805 2012 vermelho polaridade anodo catodo",
+    "spec": [
+      [
+        "Formato",
+        "0805 (2012 métrico), 2,00 × 1,25 × 1,10 mm. Dois terminais SMD."
+      ],
+      [
+        "Tensão direta",
+        "1,95 V típica e 2,5 V máxima a 20 mA e 25 °C"
+      ],
+      [
+        "Corrente direta",
+        "30 mA em contínuo como limite absoluto a 25 °C"
+      ],
+      [
+        "Cor",
+        "Vermelho, comprimento de onda dominante típico de 630 nm a 20 mA"
+      ],
+      [
+        "Ângulo de visão",
+        "120° a meia intensidade"
+      ]
+    ],
+    "visual": "A lente transparente deixa ver a pequena pastilha emissora. Confirma o cátodo no desenho da página 1 e compara a orientação com a serigrafia da placa. Uma resistência 0805 pode ter as mesmas dimensões em planta.",
+    "circuito": "Indicador de estado com LED SMD",
+    "montagem": "Numa saída ativa a nível alto, liga a resistência de 330 Ω em série com o ânodo do LED. O cátodo liga à massa. O LED emite luz e a resistência limita a corrente.",
+    "exemplo": "Com uma saída de 5 V e uma queda direta assumida de 2 V, a resistência recebe 3 V. A corrente estimada é 3 V ÷ 330 Ω ≈ 9,1 mA. O valor real depende da tensão direta e da saída.",
+    "sintoma": "O indicador vermelho ficou apagado após a soldadura",
+    "causa": "O LED pode estar invertido. Uma junta aberta, uma resistência interrompida ou uma saída inativa também explicam o sintoma.",
+    "teste": "Com a placa sem alimentação e descarregada, confirma a orientação. No modo de teste de díodos, coloca a ponta vermelha no ânodo e a preta no cátodo. Compara com o sentido inverso. O LED pode emitir luz fraca. A tensão disponível no multímetro e os caminhos em paralelo condicionam o resultado.",
+    "troca": "Verifica a posição dos contactos, a polaridade, a cor, o brilho e a tensão direta à corrente prevista. Confirma a compatibilidade das ilhas da placa com o encapsulamento.",
+    "pergunta": "Duas peças têm formato 0805. Qual delas exige atenção à polaridade na montagem?",
+    "opcoes": [
+      "A resistência de 330 Ω",
+      "O LED vermelho",
+      "Ambas"
+    ],
+    "certa": 1,
+    "pista": "Qual das duas peças tem ânodo e cátodo?",
+    "porque": "O LED conduz no sentido direto. A resistência fixa de 330 Ω pode ser montada em qualquer dos dois sentidos.",
+    "pdf": "https://www.kingbrightusa.com/images/catalog/SPEC/AP2012SURCK.pdf",
+    "fonte": "Kingbright, AP2012SURCK, DSAB0811, rev. V.9, págs. 1 e 2"
+  },
+  {
     "id": "rc0805",
     "ref": "RC0805JR-07330RL",
     "marca": "YAGEO",
@@ -237,6 +289,7 @@ input[type=range]{accent-color:#07813f;width:100%}output{font:bold 19px monospac
 const $=id=>document.getElementById(id),parts=JSON.parse($('catalogo').textContent),tabs=['Componentes','Circuitos','Avarias','Desafios'];
 let mode=0,round=0;
 function art(p){
+if(p.tipo==='red')return '<div class="art" style="background-color:#fff1ed"><svg viewBox="0 0 400 180" role="img" aria-label="LED SMD 0805 com lente e pastilha emissora, representação sem escala"><defs><radialGradient id="luz"><stop stop-color="#fffadf"/><stop offset=".22" stop-color="#ff7355"/><stop offset="1" stop-color="#ed342323"/></radialGradient></defs><rect x="107" y="24" width="186" height="116" rx="6" fill="#b9bdbe" stroke="#828c93"/><rect x="127" y="24" width="146" height="116" fill="#eee7d7" stroke="#bfa88d"/><rect x="137" y="30" width="126" height="104" rx="8" fill="#ffe1ce" stroke="#c8a78c"/><circle cx="200" cy="82" r="52" fill="url(#luz)"/><rect x="187" y="69" width="26" height="26" fill="#dc3723" stroke="#962713"/><path d="M200 82Q226 44 248 80" fill="none" stroke="#a88633" stroke-width="2"/><path d="M107 147v10m0-5h186m0-5v10" stroke="#444"/><text x="200" y="174" text-anchor="middle" font-family="monospace" font-size="16" fill="#444">2,00 mm</text></svg></div>' 
 if(p.tipo==='ir')return '<div class="art ir"><svg viewBox="0 0 400 180" role="img" aria-label="LED radial de 5 mm e símbolo de emissão infravermelha"><defs><linearGradient id="lens" x2="1" y2="0"><stop stop-color="#181c36"/><stop offset=".25" stop-color="#67718f"/><stop offset=".5" stop-color="#293254"/><stop offset="1" stop-color="#101527"/></linearGradient></defs><path d="M167 102v68M205 102v51" stroke="#718094" stroke-width="7"/><path d="M139 102V61a47 47 0 0 1 94 0v41Z" fill="url(#lens)"/><rect x="132" y="98" width="108" height="13" rx="4" fill="#222b48"/><path d="M152 60q2-24 23-32" stroke="white" opacity=".6" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M252 40q20 16 0 32m15-44q34 28 0 56" stroke="#8059a8" stroke-width="3" fill="none"/><text x="298" y="62" fill="#5b3288" font-size="16" font-family="monospace">940 nm</text><text x="49" y="90" fill="#293254" font-family="monospace" font-size="16">Ø 5 mm</text></svg></div>'
 if(p.tipo==='smd')return '<div class="art smd"><svg viewBox="0 0 400 180" role="img" aria-label="Resistência 0805 com marcação ilustrativa 331"><defs><linearGradient id="term" x2="0" y2="1"><stop stop-color="#8d9394"/><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#88959b"/></linearGradient></defs><rect x="107" y="24" width="186" height="116" rx="6" fill="url(#term)"/><path d="M137 24h126v116H137Z" fill="#242936"/><text x="200" y="97" fill="white" text-anchor="middle" font-family="monospace" font-size="43">331</text><path d="M107 147v10m0-5h186m0-5v10" stroke="#444"/><text x="200" y="174" text-anchor="middle" font-family="monospace" font-size="16" fill="#444">2,00 mm</text></svg></div>'
 const d=p.tipo==='d';
@@ -259,13 +312,13 @@ function switchTo(i){mode=i;$('q').value='';$('filter').value='';round=0;render(
 function openCard(id){
 const p=parts.find(x=>x.id===id)
 const specs='<h3>Características elétricas e montagem</h3><dl>'+p.spec.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('')+'</dl><h3>Como reconhecer</h3><p>'+p.visual+'</p>'
-const circuit='<h3>'+p.circuito+'</h3><p>'+p.montagem+'</p><p>'+p.exemplo+'</p>'+(id==='rc0805'?'<label for="vf">Simular a queda direta do LED numa saída de 5 V</label><input id="vf" type="range" min="1.2" max="3.6" step=".1" value="3" oninput="led()"><output id="outled" for="vf"></output><p>Modelo simplificado com R = 330 Ω. A tensão direta real depende da corrente e da temperatura.</p>':id==='wsl2512'?'<label for="amps">Simular corrente no shunt de 10 mΩ</label><input id="amps" type="range" min="0" max="10" step=".5" value="5" oninput="calculate()"><output id="out" for="amps"></output><p>U = R × I e P = R × I². Modelo ideal, sem efeitos térmicos.</p>':'')
+const circuit='<h3>'+p.circuito+'</h3><p>'+p.montagem+'</p><p>'+p.exemplo+'</p>'+(id==='ap2012'?'<label for="vf">Simular a tensão direta do LED vermelho</label><input id="vf" type="range" min="1.6" max="2.5" step=".05" value="2" oninput="led()"><output id="outled" for="vf"></output><p>Modelo com alimentação de 5 V e resistência de 330 Ω. A potência indicada é a da resistência.</p>':id==='rc0805'?'<label for="vf">Simular a queda direta do LED numa saída de 5 V</label><input id="vf" type="range" min="1.2" max="3.6" step=".1" value="3" oninput="led()"><output id="outled" for="vf"></output><p>Modelo simplificado com R = 330 Ω. A tensão direta real depende da corrente e da temperatura.</p>':id==='wsl2512'?'<label for="amps">Simular corrente no shunt de 10 mΩ</label><input id="amps" type="range" min="0" max="10" step=".5" value="5" oninput="calculate()"><output id="out" for="amps"></output><p>U = R × I e P = R × I². Modelo ideal, sem efeitos térmicos.</p>':'')
 const fault='<h3>'+p.sintoma+'</h3><p>'+p.causa+'</p><h3>Como testar</h3><p>'+p.teste+'</p><h3>Critérios de substituição</h3><p>'+p.troca+'</p>'
 $('info').innerHTML='<small class="tag">'+p.origem+'</small><h2 id="dt">'+p.nome+'</h2><p>'+p.marca+' / '+p.ref+'</p>'+art(p)+[specs+circuit+fault,circuit+specs+fault,fault+circuit+specs][mode]+'<details><summary>'+p.pergunta+'</summary><p>'+p.porque+'</p></details><h3>Fontes</h3><a target="_blank" rel="noopener" href="'+p.pdf+'">'+p.fonte+' ↗</a>'+(p.extra?'<p><a target="_blank" rel="noopener" href="'+p.extra+'">Referência comercial na DigiKey ↗</a></p>':'')
-$('dialog').showModal();$('dialog').scrollTop=0;if(id==='wsl2512')calculate();if(id==='rc0805')led()
+$('dialog').showModal();$('dialog').scrollTop=0;if(id==='wsl2512')calculate();if(id==='rc0805'||id==='ap2012')led()
 }
 function closeCard(){$('dialog').close()}
-function led(){let u=Number($('vf').value),v=5-u;let fmt=n=>n.toFixed(1).replace('.',',');$('outled').textContent='LED '+fmt(u)+' V / '+fmt(v*1000/330)+' mA / '+fmt(v*v*1000/330)+' mW em R'}
+function led(){let u=Number($('vf').value),v=5-u;let fmt=n=>n.toFixed(1).replace('.',',');$('outled').textContent='LED '+u.toFixed(2).replace('.',',')+' V / '+fmt(v*1000/330)+' mA / '+fmt(v*v*1000/330)+' mW em R'}
 function calculate(){let i=Number($('amps').value);$('out').textContent=[i+' A',i*10+' mV',(i*i*10)+' mW'].join(' / ').replace('.',',')}
 function quiz(){let p=parts[round];$('title').textContent='Pergunta '+(round+1)+' de '+parts.length;$('results').innerHTML='<div class="quiz"><h2>'+p.pergunta+'</h2>'+p.opcoes.map((v,i)=>'<button class="go" onclick="answer('+i+')">'+v+'</button>').join('')+'<p id="feedback" aria-live="polite"></p><button id="more" hidden onclick="round=(round+1)%parts.length;quiz()">'+(round+1===parts.length?'Voltar ao início':'Pergunta seguinte')+'</button></div>'}
 function answer(i){let p=parts[round];$('feedback').textContent=i===p.certa?'Correto. '+p.porque:'Tenta de novo. '+p.pista;$('more').hidden=i!==p.certa}
