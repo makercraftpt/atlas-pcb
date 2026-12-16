@@ -24,7 +24,7 @@ dialog{padding:0;width:min(760px,95vw);max-height:90dvh;color:inherit;overflow:a
 #info{padding:24px}#info h3{margin-top:24px;color:#076438}#info p{max-width:65ch}dl{margin:0}dl div{display:grid;grid-template-columns:36% 1fr;padding:10px 0;gap:10px;border-bottom:1px solid #e1ebe4}dd{margin:0}dt{font-weight:bold}details{margin-top:15px;background:#eff8f2;padding:14px}summary{cursor:pointer;font-weight:bold}details p{margin:12px 0 0}
 input[type=range]{accent-color:#07813f;width:100%}output{font:bold 19px monospace;color:#08613b}#filter{padding:8px;border:1px solid #acbfb6;background:white;border-radius:6px}.quiz{grid-column:1/-1}.quiz button{margin:8px 14px 8px 0}#title{margin:0} [hidden]{display:none!important}
 @media(max-width:720px){body{font-size:16px}nav{padding-top:16px;justify-content:center;gap:4px}#tabs{gap:15px;font-size:14px;justify-content:center}#results{grid-template-columns:1fr}main{padding:0 14px}.hero{padding:25px 0 20px}.hero p{font-size:16px}.ideas button{margin:0 5px;padding:5px 0}h2{font-size:22px}.inside,#info,.quiz{padding:17px}dl div{display:block}.art svg{height:150px}.search{margin-top:15px}.search input{padding:10px 4px}.brand{font-size:20px}}
-</style></head>
+.ir{background-color:#f5effc}.smd{background-color:#fff5da}.inside{overflow-wrap:anywhere}#info{overflow-wrap:anywhere} #outled{display:block;margin:8px 0}</style></head>
 <body><header><nav><a class="brand" href="https://makercraft.pt"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="currentColor" d="M2 3h7v4h4v4h6V7h4V3h7v26h-7V16h-4v4h-6v-4H9v13H2Z"/></svg>MakerCraft</a><div id="tabs"></div></nav></header>
 <main><div class="hero"><h1>Atlas <span>PCB</span></h1><p id="subtitle">Que problema queres resolver na placa?</p>
 <div id="find"><div class="search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#087e41" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input id="q" type="search" placeholder="Pesquisa por peça, função ou sintoma" aria-label="Pesquisar no Atlas"></div><div class="ideas"><button>Medir corrente</button><button>Retificar</button><button>Ripple</button><button>10 mΩ</button></div></div></div>
@@ -34,14 +34,211 @@ input[type=range]{accent-color:#07813f;width:100%}output{font:bold 19px monospac
 <footer><span>MakerCraft / UC00654</span><span>Desenhos esquemáticos sem escala. Consulta sempre a ficha do fabricante.</span></footer>
 <script id="catalogo" type="application/json">
 [
-{"id":"wsl2512","ref":"WSL2512R0100FEA","marca":"Vishay Dale","nome":"Shunt metálico","familia":"Resistências fixas","tipo":"r","origem":"Pesquisa da turma","uso":"Medir a corrente de um motor a partir de uma pequena queda de tensão.","tags":"BMS bateria medir corrente controlo de motores ADC sobrecorrente sensor proteção falsa DC DC 0,01 ohm 10 mohm","spec":[["Resistência","10 mΩ (0,010 Ω)"],["Tolerância","±1 %"],["Potência nominal","1 W a 70 °C nas condições de montagem do fabricante"],["Encapsulamento","2512 (6332 métrico), SMD, dois terminais sem polaridade"]],"visual":"Componente retangular com contactos metálicos nas extremidades. Procura-o no percurso da corrente da carga. A forma, por si só, não identifica o valor.","circuito":"Medição de corrente","montagem":"O shunt fica em série com a carga. Um amplificador de medida lê a diferença de potencial entre as duas extremidades. A corrente obtém-se por I = U/R.","exemplo":"Se a queda de tensão for 50 mV, passam 5 A. A resistência dissipa 0,25 W. A pista e as soldaduras também podem introduzir quedas de tensão.","sintoma":"O controlador acusa sobrecorrente sem motivo aparente","causa":"Uma soldadura fissurada ou uma resistência de contacto adicional pode alterar a leitura se estiver dentro do percurso de medição. O próprio circuito de medida também pode falhar.","teste":"Com a placa sem alimentação e descarregada, inspeciona as juntas. Um multímetro comum a dois fios pode indicar quase zero num shunt bom. Para confirmar 10 mΩ, usa medição Kelvin a quatro fios, isolando caminhos paralelos quando necessário.","troca":"Mantém o valor óhmico, a tolerância e o formato. Confirma potência, dissipação na placa e capacidade de suportar impulsos. Uma ponte de fio elimina a queda de tensão necessária à medição.","pergunta":"Uma placa mede 30 mV numa resistência de 10 mΩ. Qual é a corrente?","opcoes":["0,3 A","3 A","30 A"],"certa":1,"porque":"I = 0,030 V / 0,010 Ω = 3 A.","pdf":"https://www.vishay.com/docs/30100/wsl.pdf","fonte":"Vishay, WSL, doc. 30100, pág. 1","extra":"https://www.digikey.com/en/products/detail/vishay-dale/WSL2512R0100FEA/712561"},
-{"id":"1n4007","ref":"1N4007","marca":"Vishay","nome":"Díodo retificador","familia":"Díodos","tipo":"d","origem":"Exemplo do formador","uso":"Retificar tensão alternada numa fonte de alimentação de baixa frequência.","tags":"ponte retificadora ondulação ripple AC DC transformar alternada contínua converter retificar corrente alimentação cátodo polaridade","spec":[["Tensão inversa","1000 V de pico repetitivo máximo (VRRM)"],["Corrente média","1 A máximo, terminais de 9,5 mm e ambiente a 75 °C"],["Queda direta","1,1 V máximo a 1 A e 25 °C"],["Encapsulamento","DO-41 (DO-204AL), axial THT, dois terminais polarizados"]],"visual":"A faixa no corpo assinala o cátodo (K). O outro terminal é o ânodo (A). Confirma a referência impressa, porque díodos diferentes podem ter o mesmo formato.","circuito":"Ponte retificadora","montagem":"Quatro díodos encaminham a corrente de modo a manter a mesma polaridade na carga nas duas alternâncias. Em cada alternância conduzem dois díodos.","exemplo":"Numa simulação com entrada sinusoidal de 50 Hz, a ponte de onda completa produz 100 impulsos por segundo. Um condensador à saída reduz a ondulação.","sintoma":"A ondulação da alimentação aumentou","causa":"Um díodo aberto pode interromper uma das alternâncias. Um condensador degradado também aumenta a ondulação. O sintoma exige mais do que uma hipótese.","teste":"Com a placa sem alimentação e descarregada, compara os dois sentidos no modo de teste de díodos. Espera-se condução direta e bloqueio inverso. Caminhos em paralelo confundem a leitura. O teste não verifica o limite de tensão inversa.","troca":"Confirma a tensão inversa, a corrente, a frequência, o encapsulamento e a orientação. Um 1N4001 com limite de 50 V não substitui o 1N4007 numa aplicação que exija 1000 V de tensão inversa repetitiva.","pergunta":"A faixa no corpo de um 1N4007 identifica que terminal?","opcoes":["Ânodo","Cátodo","Massa da placa"],"certa":1,"porque":"A faixa assinala o cátodo. A sua ligação depende do circuito.","pdf":"https://www.vishay.com/docs/88503/1n4001.pdf","fonte":"Vishay, 1N4001 a 1N4007, doc. 88503, págs. 1 e 2"}
+  {
+    "id": "rc0805",
+    "ref": "RC0805JR-07330RL",
+    "marca": "YAGEO",
+    "nome": "Resistência SMD de 330 Ω",
+    "familia": "Resistências fixas",
+    "tipo": "smd",
+    "origem": "Pesquisa da turma",
+    "uso": "Limitar a corrente de um LED. No exemplo do Simon Says, a resistência fica em série com o LED azul.",
+    "tags": "330R resistência fixa película espessa thick film 331 0805 2012 LED não acende apagado intermitente limitar corrente",
+    "spec": [
+      [
+        "Resistência nominal",
+        "330 Ω ±5 % (313,5 a 346,5 Ω)"
+      ],
+      [
+        "Potência nominal",
+        "0,125 W (1/8 W) a 70 °C"
+      ],
+      [
+        "Coeficiente térmico",
+        "±100 ppm/°C"
+      ],
+      [
+        "Formato",
+        "0805 (2012 métrico), 2,00 × 1,25 mm. SMD com dois terminais sem polaridade."
+      ]
+    ],
+    "visual": "Os contactos ficam nas duas extremidades. Se existir a marcação de três algarismos 331, lê-se 33 × 10¹ Ω. Confirma o valor mesmo quando a marcação parece legível.",
+    "circuito": "LED com resistência em série",
+    "montagem": "A saída alimenta a resistência e o ânodo do LED. O cátodo liga à massa. No modelo simplificado, a corrente é a diferença entre a tensão da saída e a queda direta no LED, dividida por 330 Ω.",
+    "exemplo": "Para uma saída de 5 V e um LED azul com queda de 3 V, a resistência recebe 2 V. A corrente é de cerca de 6,1 mA e a resistência dissipa 12,1 mW.",
+    "sintoma": "O LED fica apagado ou pisca de forma irregular",
+    "causa": "Uma resistência aberta, uma soldadura fissurada ou uma pista interrompida podem cortar a corrente. A polaridade do LED e o comando da saída também devem ser verificados.",
+    "teste": "Com a placa sem alimentação e descarregada, inspeciona as juntas e mede a resistência. Um caminho em paralelo pode reduzir a leitura. Se houver dúvida, isola uma extremidade e compara com a tolerância e a incerteza do instrumento.",
+    "troca": "Confirma valor, tolerância, dimensões e potência admissível. Um shunt de 10 mΩ não limita a corrente do LED como uma resistência de 330 Ω.",
+    "pergunta": "Com 5 V na saída, 3 V no LED e 330 Ω em série, qual é a corrente aproximada?",
+    "opcoes": [
+      "6,1 mA",
+      "15,2 mA",
+      "0,61 mA"
+    ],
+    "certa": 0,
+    "pista": "Calcula primeiro a tensão aos terminais da resistência.",
+    "porque": "A resistência recebe 2 V. Pela lei de Ohm, 2 V ÷ 330 Ω ≈ 6,1 mA.",
+    "pdf": "https://yageogroup.com/component-documentation/download/specsheet/RC0805JR-07330RL",
+    "fonte": "YAGEO, RC0805JR-07330RL, pág. 1"
+  },
+  {
+    "id": "tsal6100",
+    "ref": "TSAL6100",
+    "nome": "LED infravermelho",
+    "familia": "LED",
+    "marca": "Vishay Semiconductors",
+    "tipo": "ir",
+    "origem": "Pesquisa da turma",
+    "uso": "Enviar comandos por impulsos de luz infravermelha. O emissor pode funcionar sem que vejas qualquer brilho.",
+    "tags": "IR infravermelhos telecomando controlo remoto comando à distância televisão ótica 940 nm transmissor luz invisível",
+    "spec": [
+      [
+        "Comprimento de onda",
+        "Pico típico de 940 nm a 100 mA"
+      ],
+      [
+        "Tensão direta",
+        "1,35 V típica e 1,6 V máxima a 100 mA, impulso de 20 ms"
+      ],
+      [
+        "Intensidade radiante",
+        "170 mW/sr típica a 100 mA, impulso de 20 ms"
+      ],
+      [
+        "Limites absolutos",
+        "A 25 °C, 100 mA de corrente direta contínua e 160 mW de dissipação máxima. Não são valores de projeto."
+      ],
+      [
+        "Encapsulamento",
+        "Radial de 5 mm, THT. Dois terminais polarizados."
+      ]
+    ],
+    "visual": "Identifica o ânodo e o cátodo no desenho do fabricante. Um LED de 5 mm com aspeto semelhante pode emitir luz visível, infravermelha ou até ser um recetor. Confirma a referência.",
+    "circuito": "Emissor de um comando à distância",
+    "montagem": "O microcontrolador produz o padrão de impulsos. Um transístor comuta a corrente do LED e uma resistência limita essa corrente. O recetor interpreta o sinal ótico.",
+    "exemplo": "O TSAL6100 tem um ângulo de meia intensidade de ±10°. Ao apontar o comando para fora do eixo do recetor, chega menos luz ao destino.",
+    "sintoma": "O comando não funciona ou só responde de perto",
+    "causa": "Pilhas fracas, uma soldadura intermitente, o LED em circuito aberto ou uma falha no comando do transístor podem reduzir ou interromper a emissão.",
+    "teste": "Com as pilhas retiradas, compara os dois sentidos na função de díodo. Essa leitura não comprova a emissão ótica. Como triagem, observa o comando em funcionamento com uma câmara previamente testada com outro comando. Algumas câmaras filtram infravermelhos e a imagem não confirma o código transmitido.",
+    "troca": "Verifica comprimento de onda, intensidade, abertura do feixe, corrente de impulso admissível, formato e polaridade. Um LED vermelho de 5 mm não é equivalente.",
+    "pergunta": "Um TSAL6100 parece apagado enquanto transmite. Qual é a melhor explicação?",
+    "opcoes": [
+      "O encapsulamento impede a emissão.",
+      "O LED está necessariamente aberto.",
+      "O pico de emissão está fora do visível."
+    ],
+    "certa": 2,
+    "pista": "Compara o comprimento de onda de pico com a luz visível.",
+    "porque": "O pico de emissão é de 940 nm, no infravermelho. O olho humano não deteta essa luz.",
+    "pdf": "https://www.vishay.com/docs/81009/tsal6100.pdf",
+    "fonte": "Vishay, TSAL6100, doc. 81009, págs. 1 e 2"
+  },
+  {
+    "id": "wsl2512",
+    "ref": "WSL2512R0100FEA",
+    "marca": "Vishay Dale",
+    "nome": "Shunt metálico",
+    "familia": "Resistências fixas",
+    "tipo": "r",
+    "origem": "Pesquisa da turma",
+    "uso": "Medir a corrente de um motor a partir de uma pequena queda de tensão.",
+    "tags": "BMS bateria medir corrente controlo de motores ADC sobrecorrente sensor proteção falsa DC DC 0,01 ohm 10 mohm",
+    "spec": [
+      [
+        "Resistência",
+        "10 mΩ (0,010 Ω)"
+      ],
+      [
+        "Tolerância",
+        "±1 %"
+      ],
+      [
+        "Potência nominal",
+        "1 W a 70 °C nas condições de montagem do fabricante"
+      ],
+      [
+        "Encapsulamento",
+        "2512 (6332 métrico), SMD, dois terminais sem polaridade"
+      ]
+    ],
+    "visual": "Componente retangular com contactos metálicos nas extremidades. Procura-o no percurso da corrente da carga. A forma, por si só, não identifica o valor.",
+    "circuito": "Medição de corrente",
+    "montagem": "O shunt fica em série com a carga. Um amplificador de medida lê a diferença de potencial entre as duas extremidades. A corrente obtém-se por I = U/R.",
+    "exemplo": "Se a queda de tensão for 50 mV, passam 5 A. A resistência dissipa 0,25 W. A pista e as soldaduras também podem introduzir quedas de tensão.",
+    "sintoma": "O controlador acusa sobrecorrente sem motivo aparente",
+    "causa": "Uma soldadura fissurada ou uma resistência de contacto adicional pode alterar a leitura se estiver dentro do percurso de medição. O próprio circuito de medida também pode falhar.",
+    "teste": "Com a placa sem alimentação e descarregada, inspeciona as juntas. Um multímetro comum a dois fios pode indicar quase zero num shunt bom. Para confirmar 10 mΩ, usa medição Kelvin a quatro fios, isolando caminhos paralelos quando necessário.",
+    "troca": "Mantém o valor óhmico, a tolerância e o formato. Confirma potência, dissipação na placa e capacidade de suportar impulsos. Uma ponte de fio elimina a queda de tensão necessária à medição.",
+    "pergunta": "Uma placa mede 30 mV numa resistência de 10 mΩ. Qual é a corrente?",
+    "opcoes": [
+      "0,3 A",
+      "3 A",
+      "30 A"
+    ],
+    "certa": 1,
+    "porque": "I = 0,030 V / 0,010 Ω = 3 A.",
+    "pdf": "https://www.vishay.com/docs/30100/wsl.pdf",
+    "fonte": "Vishay, WSL, doc. 30100, pág. 1",
+    "extra": "https://www.digikey.com/en/products/detail/vishay-dale/WSL2512R0100FEA/712561",
+    "pista": "Converte os milivolts e os miliohms antes de dividir."
+  },
+  {
+    "id": "1n4007",
+    "ref": "1N4007",
+    "marca": "Vishay",
+    "nome": "Díodo retificador",
+    "familia": "Díodos",
+    "tipo": "d",
+    "origem": "Pesquisa da turma e exemplo do formador",
+    "uso": "Retificar tensão alternada de baixa frequência ou proteger uma entrada de corrente contínua contra inversão de polaridade.",
+    "tags": "ponte retificadora ondulação ripple AC DC transformar alternada contínua converter retificar corrente alimentação cátodo polaridade",
+    "spec": [
+      [
+        "Tensão inversa",
+        "1000 V de pico repetitivo máximo (VRRM)"
+      ],
+      [
+        "Corrente média",
+        "1 A máximo, terminais de 9,5 mm e ambiente a 75 °C"
+      ],
+      [
+        "Queda direta",
+        "1,1 V máximo a 1 A e 25 °C"
+      ],
+      [
+        "Encapsulamento",
+        "DO-41 (DO-204AL), axial THT, dois terminais polarizados"
+      ]
+    ],
+    "visual": "A faixa no corpo assinala o cátodo (K). O outro terminal é o ânodo (A). Confirma a referência impressa, porque díodos diferentes podem ter o mesmo formato.",
+    "circuito": "Ponte retificadora",
+    "montagem": "Quatro díodos encaminham a corrente de modo a manter a mesma polaridade na carga nas duas alternâncias. Em cada alternância conduzem dois díodos.",
+    "exemplo": "Com entrada sinusoidal de 50 Hz, a ponte de onda completa produz 100 impulsos por segundo. Um condensador à saída reduz a ondulação. Noutra aplicação, um díodo em série com uma entrada de 5 V bloqueia a polaridade inversa. A carga recebe 5 V menos a queda direta, que depende da corrente e da temperatura. O máximo de 1,1 V a 1 A não indica a queda exata a 0,3 A.",
+    "sintoma": "A ondulação da alimentação aumentou",
+    "causa": "Um díodo aberto pode interromper uma das alternâncias. Um condensador degradado também aumenta a ondulação. Se um díodo entrar em curto-circuito, a fonte pode entrar em proteção ou o fusível pode abrir.",
+    "teste": "Com a placa sem alimentação e descarregada, compara os dois sentidos no modo de teste de díodos. Espera-se condução direta e bloqueio inverso. Caminhos em paralelo confundem a leitura. O teste não verifica o limite de tensão inversa.",
+    "troca": "Confirma a tensão inversa, a corrente, a frequência, o encapsulamento e a orientação. Um 1N4001 com limite de 50 V não substitui o 1N4007 numa aplicação que exija 1000 V de tensão inversa repetitiva.",
+    "pergunta": "A faixa no corpo de um 1N4007 identifica que terminal?",
+    "opcoes": [
+      "Ânodo",
+      "Cátodo",
+      "Massa da placa"
+    ],
+    "certa": 1,
+    "porque": "A faixa assinala o cátodo. A sua ligação depende do circuito.",
+    "pdf": "https://www.vishay.com/docs/88503/1n4001.pdf",
+    "fonte": "Vishay, 1N4001 a 1N4007, doc. 88503, págs. 1 e 2",
+    "pista": "Observa a faixa no desenho da ficha do díodo."
+  }
 ]
 </script>
 <script>
 const $=id=>document.getElementById(id),parts=JSON.parse($('catalogo').textContent),tabs=['Componentes','Circuitos','Avarias','Desafios'];
 let mode=0,round=0;
 function art(p){
+if(p.tipo==='ir')return '<div class="art ir"><svg viewBox="0 0 400 180" role="img" aria-label="LED radial de 5 mm e símbolo de emissão infravermelha"><defs><linearGradient id="lens" x2="1" y2="0"><stop stop-color="#181c36"/><stop offset=".25" stop-color="#67718f"/><stop offset=".5" stop-color="#293254"/><stop offset="1" stop-color="#101527"/></linearGradient></defs><path d="M167 102v68M205 102v51" stroke="#718094" stroke-width="7"/><path d="M139 102V61a47 47 0 0 1 94 0v41Z" fill="url(#lens)"/><rect x="132" y="98" width="108" height="13" rx="4" fill="#222b48"/><path d="M152 60q2-24 23-32" stroke="white" opacity=".6" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M252 40q20 16 0 32m15-44q34 28 0 56" stroke="#8059a8" stroke-width="3" fill="none"/><text x="298" y="62" fill="#5b3288" font-size="16" font-family="monospace">940 nm</text><text x="49" y="90" fill="#293254" font-family="monospace" font-size="16">Ø 5 mm</text></svg></div>'
+if(p.tipo==='smd')return '<div class="art smd"><svg viewBox="0 0 400 180" role="img" aria-label="Resistência 0805 com marcação ilustrativa 331"><defs><linearGradient id="term" x2="0" y2="1"><stop stop-color="#8d9394"/><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#88959b"/></linearGradient></defs><rect x="107" y="24" width="186" height="116" rx="6" fill="url(#term)"/><path d="M137 24h126v116H137Z" fill="#242936"/><text x="200" y="97" fill="white" text-anchor="middle" font-family="monospace" font-size="43">331</text><path d="M107 147v10m0-5h186m0-5v10" stroke="#444"/><text x="200" y="174" text-anchor="middle" font-family="monospace" font-size="16" fill="#444">2,00 mm</text></svg></div>'
 const d=p.tipo==='d';
 return '<div class="art '+p.tipo+'"><svg viewBox="0 0 400 180" role="img" aria-label="'+(d?'Díodo axial com faixa à direita, no cátodo':'Vista superior do shunt SMD com dois contactos metálicos')+'"><defs><linearGradient id="metal'+p.id+'" x2="0" y2="1"><stop stop-color="#8999a3"/><stop offset=".25" stop-color="#fcfeff"/><stop offset=".75" stop-color="#c1ccd1"/><stop offset="1" stop-color="#65727f"/></linearGradient><linearGradient id="body'+p.id+'" x2="0" y2="1"><stop stop-color="#131a27"/><stop offset=".26" stop-color="#434b58"/><stop offset="1" stop-color="#0b1017"/></linearGradient></defs><g font-family="monospace" font-size="16" fill="#24394d" text-anchor="middle">'+(d?
 '<path d="M22 84H378" stroke="#71839a" stroke-width="8"/><path d="M22 82H378" stroke="#fff" stroke-width="2"/><rect x="114" y="46" width="172" height="76" rx="8" fill="url(#body'+p.id+')"/><path d="M253 46h19v76h-19z" fill="url(#metal'+p.id+')"/><text x="185" y="90" fill="white" letter-spacing="2">1N4007</text><text x="65" y="66">A</text><text x="330" y="66">K</text><path d="M262 125v14h31" fill="none" stroke="#335169"/><text x="329" y="145">Cátodo</text>':
@@ -62,15 +259,16 @@ function switchTo(i){mode=i;$('q').value='';$('filter').value='';round=0;render(
 function openCard(id){
 const p=parts.find(x=>x.id===id)
 const specs='<h3>Características elétricas e montagem</h3><dl>'+p.spec.map(r=>'<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>').join('')+'</dl><h3>Como reconhecer</h3><p>'+p.visual+'</p>'
-const circuit='<h3>'+p.circuito+'</h3><p>'+p.montagem+'</p><p>'+p.exemplo+'</p>'+(id==='wsl2512'?'<label for="amps">Simular corrente no shunt de 10 mΩ</label><input id="amps" type="range" min="0" max="10" step=".5" value="5" oninput="calculate()"><output id="out" for="amps"></output><p>U = R × I e P = R × I². Modelo ideal, sem efeitos térmicos.</p>':'')
+const circuit='<h3>'+p.circuito+'</h3><p>'+p.montagem+'</p><p>'+p.exemplo+'</p>'+(id==='rc0805'?'<label for="vf">Simular a queda direta do LED numa saída de 5 V</label><input id="vf" type="range" min="1.2" max="3.6" step=".1" value="3" oninput="led()"><output id="outled" for="vf"></output><p>Modelo simplificado com R = 330 Ω. A tensão direta real depende da corrente e da temperatura.</p>':id==='wsl2512'?'<label for="amps">Simular corrente no shunt de 10 mΩ</label><input id="amps" type="range" min="0" max="10" step=".5" value="5" oninput="calculate()"><output id="out" for="amps"></output><p>U = R × I e P = R × I². Modelo ideal, sem efeitos térmicos.</p>':'')
 const fault='<h3>'+p.sintoma+'</h3><p>'+p.causa+'</p><h3>Como testar</h3><p>'+p.teste+'</p><h3>Critérios de substituição</h3><p>'+p.troca+'</p>'
 $('info').innerHTML='<small class="tag">'+p.origem+'</small><h2 id="dt">'+p.nome+'</h2><p>'+p.marca+' / '+p.ref+'</p>'+art(p)+[specs+circuit+fault,circuit+specs+fault,fault+circuit+specs][mode]+'<details><summary>'+p.pergunta+'</summary><p>'+p.porque+'</p></details><h3>Fontes</h3><a target="_blank" rel="noopener" href="'+p.pdf+'">'+p.fonte+' ↗</a>'+(p.extra?'<p><a target="_blank" rel="noopener" href="'+p.extra+'">Referência comercial na DigiKey ↗</a></p>':'')
-$('dialog').showModal();$('dialog').scrollTop=0;if(id==='wsl2512')calculate()
+$('dialog').showModal();$('dialog').scrollTop=0;if(id==='wsl2512')calculate();if(id==='rc0805')led()
 }
 function closeCard(){$('dialog').close()}
+function led(){let u=Number($('vf').value),v=5-u;let fmt=n=>n.toFixed(1).replace('.',',');$('outled').textContent='LED '+fmt(u)+' V / '+fmt(v*1000/330)+' mA / '+fmt(v*v*1000/330)+' mW em R'}
 function calculate(){let i=Number($('amps').value);$('out').textContent=[i+' A',i*10+' mV',(i*i*10)+' mW'].join(' / ').replace('.',',')}
 function quiz(){let p=parts[round];$('title').textContent='Pergunta '+(round+1)+' de '+parts.length;$('results').innerHTML='<div class="quiz"><h2>'+p.pergunta+'</h2>'+p.opcoes.map((v,i)=>'<button class="go" onclick="answer('+i+')">'+v+'</button>').join('')+'<p id="feedback" aria-live="polite"></p><button id="more" hidden onclick="round=(round+1)%parts.length;quiz()">'+(round+1===parts.length?'Voltar ao início':'Pergunta seguinte')+'</button></div>'}
-function answer(i){let p=parts[round];$('feedback').textContent=i===p.certa?'Correto. '+p.porque:'Tenta de novo. '+(round===0?'Converte os milivolts e os miliohms antes de dividir.':'Observa a faixa no desenho da ficha do díodo.');$('more').hidden=i!==p.certa}
+function answer(i){let p=parts[round];$('feedback').textContent=i===p.certa?'Correto. '+p.porque:'Tenta de novo. '+p.pista;$('more').hidden=i!==p.certa}
 for(let f of new Set(parts.map(p=>p.familia)))$('filter').add(new Option(f,f))
 $('q').oninput=$('filter').onchange=render
 document.querySelectorAll('.ideas button').forEach(b=>b.onclick=()=>{$('filter').value='';$('q').value=b.textContent;render()})
